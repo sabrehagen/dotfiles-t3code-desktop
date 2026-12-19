@@ -6,4 +6,9 @@ if [ "$1" = serve ]; then
   export T3CODE_SERVER_BROWSER_SANDBOX=0
   exec /usr/bin/t3code '/opt/T3 Code (Beta)/resources/app.asar/apps/server/dist/bin.mjs' "$@"
 fi
+# Require keyring secrets before launch
+if ! secret-tool lookup application t3code >/dev/null 2>&1; then
+  notify-send 'T3 Code' 'Login required for T3 Code keyring access'
+  exit 1
+fi
 exec /usr/bin/t3code --no-sandbox "$@"
